@@ -1,0 +1,56 @@
+{
+  "id": "varco",
+  "nome": "VARCO",
+  "versione": "1.0.10",
+  "tag": "v1.0.10",
+  "pacchetto": "rp-varco",
+  "comando": "rp-varco",
+  "sottotitolo": "",
+  "a_cosa_serve": "**Verifica Attiva, Ricognizione e Classificazione Obiettivi** — scanner di vulnerabilità di host e rete.",
+  "punti": [
+    "🔌 **Porte e servizi:** scansione delle 21 porte più usate (FTP, SSH, SMB, RDP, database, web…) con pochi thread paralleli e timeout brevi: discreta e veloce.",
+    "✅ **Verifica effettiva:** sonde a livello di protocollo su FTP anonimo, SSH, Telnet, SMB, RDP, MySQL, PostgreSQL, Redis e MongoDB: distingue la porta esposta dal servizio confermato sfruttabile.",
+    "🌐 **Sito web:** header di sicurezza (HSTS, CSP, X-Frame-Options, X-Content-Type-Options), certificato e versioni SSL/TLS, file sensibili esposti (`.git`, `.env`, backup SQL, phpinfo).",
+    "📍 **Rete e posizione:** paese, città, ISP e provider di hosting del target; prima di iniziare, lo stato della rete locale (interfacce, IP pubblico, TOR / AnonSurf). Se il target non risponde dalla tua connessione, VARCO chiede se proseguire.",
+    "🛰️ **Fonti esterne:** Shodan InternetDB (gratuito) o Shodan con chiave per porte e CVE note; VirusTotal per la reputazione di dominio e IP (malevolo, sospetto, nessun rilevamento, mai visto).",
+    "💥 **Attacchi possibili:** fino a 3 distruttivi (EternalBlue, BlueKeep, Redis RCE, MongoDB ransomware…) e 5 probabili (backdoor, persistenza, movimento laterale), con tecniche, impatto e tempi.",
+    "🧠 **AI e quattro report:** Gemini → Groq: punteggio di rischio, catena d'attacco, azioni prioritarie. A fine scansione, da soli: PDF per i responsabili, HTML tecnico, TXT e JSON.",
+    "🐧 **Red Penguin OSINT Suite:** chiavi API inserite una volta in IGLOO per tutta la suite: qui solo mascherate, con «Prova». Tema notte/giorno comune."
+  ],
+  "scheda_extra": [
+    "## Cosa serve\n\nDebian 12+ e derivate (LMDE, Ubuntu 22.04+, Kali) oppure Windows 10/11; Python 3.9+. Nessuna chiave obbligatoria:\nsenza chiavi VARCO usa Shodan InternetDB e salta i servizi che la chiedono. Le chiavi facoltative (Shodan,\nVirusTotal, Gemini, Groq) si inseriscono in **IGLOO**.",
+    "## Rischio complessivo\n\n| Livello | Quando |\n|---|---|\n| 🔴 **Critico** | almeno una vulnerabilità critica (es. database aperto) |\n| 🟠 **Alto** | almeno una alta (es. RDP accessibile, SSH datato) |\n| 🟡 **Medio** | almeno una media (es. header mancanti) |\n| 🟢 **Basso** | solo voci basse o informative |",
+    "## Installazione\n\n```bash\nsudo apt install ./rp-varco_<versione>_all.deb\nrp-varco                  # oppure la voce «VARCO» nel menu\n```\n\nIl pacchetto è autosufficiente: installa le dipendenze, crea la voce di menu e le cartelle. Per Windows c'è il\nsetup `VARCO-<versione>-setup.exe`.",
+    "## Uso lecito\n\nDa usare solo su sistemi propri o con autorizzazione scritta del titolare: la scansione di sistemi altrui senza\nconsenso può costituire reato.\n\n---\nRed-Penguin · Antonio Mazzeo · IamRedPenguin@proton.me · licenza MIT (grafica riservata)"
+  ],
+  "installazione": [
+    "sudo apt install ./{deb}"
+  ],
+  "collegamenti": [],
+  "categoria_menu": "Red Penguin OSINT Suite",
+  "file": [
+    {
+      "nome": "rp-varco_1.0.10_all.deb",
+      "sha256": "b59e45ebb12be0d754f0db791c3d27bb9594dee7dc4eccb1fef1d820857b97ac"
+    },
+    {
+      "nome": "VARCO-1.0.10-setup.exe",
+      "sha256": "ddf2a1dcc47e6087225b83fd7c05436671529ebc9f6a732ed314e64cdc99f209",
+      "windows": true
+    }
+  ],
+  "pdf": [
+    "VARCO_v1.0.10_Scheda.pdf",
+    "VARCO_v1.0.10_Manuale_Operativo.pdf",
+    "VARCO_Credits.pdf"
+  ],
+  "logo": "assets/logo.png",
+  "prometeo": 2,
+  "repository": "Redpenguin67/VARCO",
+  "gruppo": "suite",
+  "aggiornato": "2026-12-03",
+  "linux": true,
+  "windows": true,
+  "deb": "https://github.com/Redpenguin67/VARCO/releases/download/v1.0.10/rp-varco_1.0.10_all.deb",
+  "setup": "https://github.com/Redpenguin67/VARCO/releases/download/v1.0.10/VARCO-1.0.10-setup.exe"
+}
